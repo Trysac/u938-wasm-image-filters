@@ -6,6 +6,13 @@ Integer-only RGBA image filters that give bit-identical results natively and in 
 
 Web apps that filter images in the browser get different pixels from their server-side pipeline because floating-point filters round differently across engines and CPU/Wasm targets. `trysac-wasm-image-filters` (`wasm_image_filters`) uses pure integer arithmetic (`i32` accumulators and explicit rounding shifts/divisions) so every target produces the exact same bytes and FNV-1a 64-bit digest.
 
+## Scope and integration
+
+This is the logic core: a Rust library and a command-line tool. The digests are compared between native code and
+`wasm32-wasip1` under `wasmtime`. It ships no JavaScript bindings and no npm package: to use it in a browser, write a
+small `cdylib` crate that depends on this one and exports `apply` or `pipeline`, for example with `wasm-bindgen`. That
+path has not been tested.
+
 ## Usage
 
 ```rust
